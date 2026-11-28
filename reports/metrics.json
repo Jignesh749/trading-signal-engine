@@ -1,0 +1,38 @@
+{
+  "Equal-weight buy & hold": {
+    "total_return_pct": 31.6,
+    "cagr_pct": 9.3,
+    "volatility_pct": 13.0,
+    "sharpe": 0.74,
+    "max_drawdown_pct": -16.1
+  },
+  "SMA 20/50 crossover": {
+    "total_return_pct": 13.7,
+    "cagr_pct": 4.2,
+    "volatility_pct": 7.0,
+    "sharpe": 0.63,
+    "max_drawdown_pct": -6.9
+  },
+  "RSI mean reversion": {
+    "total_return_pct": 9.0,
+    "cagr_pct": 2.8,
+    "volatility_pct": 4.8,
+    "sharpe": 0.61,
+    "max_drawdown_pct": -4.6
+  },
+  "XGBoost top-25 (weekly)": {
+    "total_return_pct": 8.1,
+    "cagr_pct": 2.5,
+    "volatility_pct": 18.5,
+    "sharpe": 0.23,
+    "max_drawdown_pct": -39.4
+  },
+  "_xgboost_before_costs": {
+    "total_return_pct": 19.5,
+    "cagr_pct": 6.0,
+    "volatility_pct": 18.5,
+    "sharpe": 0.41,
+    "max_drawdown_pct": -37.9
+  },
+  "_xgboost_mean_rank_ic": 0.0044
+}
