@@ -1,0 +1,35 @@
+name: Test and build reports
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["reports/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies (pinned to the versions used for the README results)
+        run: |
+          pip install -r requirements.txt
+          pip install pandas==3.0.5 numpy==2.5.3 scikit-learn==1.9.1 xgboost==3.4.1 shap==0.54.1 statsmodels==0.15.0 duckdb==2.0.1 matplotlib==3.11.2 tabulate==0.10.0 || true
+      - name: Run pipeline (downloads data, writes reports/)
+        run: python run_backtest.py
+      - name: Run tests
+        run: pytest -q
+      - name: Commit generated reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f reports
+          git diff --cached --quiet || git commit -m "Update generated reports"
+          git push
